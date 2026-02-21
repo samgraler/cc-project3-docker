@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.tar
+*.zip
+*.docx
+.DS_Store
+.git/
+.gitignore

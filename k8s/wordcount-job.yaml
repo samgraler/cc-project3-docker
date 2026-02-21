@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: wordcount-job
+spec:
+  # Run two pods total, with two running in parallel (meets the "2 replicas" requirement)
+  completions: 2
+  parallelism: 2
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: wordcount
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: wordcount
+          image: wordcount:latest
+          imagePullPolicy: IfNotPresent
