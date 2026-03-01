@@ -35,12 +35,12 @@ OUTPUT_DIR = DATA_DIR / "output"
 RESULT_PATH = OUTPUT_DIR / "result.txt"
 
 # REGEX Patterns for tokenization:
-_WORD_RE_WITH_APOS = re.compile(r"[A-Za-z0-9]+(?:'[A-Za-z0-9]+)*") # Matches words that may contain internal apostrophes (e.g., don't, I'm)
+_WORD_RE_WITH_APOS = re.compile(r"[A-Za-z0-9]+(?:[’'][A-Za-z0-9]+)*") # Matches words that may contain internal apostrophes (e.g., don't, I'm), considers hyphenated words as separate tokens (e.g., "well-known" -> "well", "known")
 _WORD_RE_PLAIN = re.compile(r"[A-Za-z0-9]+") # Matches plain words without apostrophes (used after splitting contractions)
 
 def tokenize_if(text: str) -> List[str]:
     """Tokenize IF.txt (contractions kept together)."""
-    return _WORD_RE_WITH_APOS.findall(text)
+    return _WORD_RE_WITH_APOS.findall(text.lower())
 
 def tokenize_always_split_contractions(text: str) -> List[str]:
     """Tokenize AlwaysRememberUsThisWay.txt (contractions split on apostrophes)."""
